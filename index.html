@@ -312,7 +312,7 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
       </figure>
       <figure class="fono" data-i="1">
         <div class="marco"><img src="assets/app/agente.webp" alt="Captura de la app: El agente" width="560" height="1196" loading="lazy" decoding="async"></div>
-        <figcaption><b data-t="fono2-t">El agente</b><span data-t="fono2-p">Chagra le saluda con el estado de su finca y la temporada de lluvias. Se le pregunta por texto, por voz o mandándole la foto de una mata enferma.</span></figcaption>
+        <figcaption><b data-t="fono2-t">El agente</b><span data-t="fono2-p">Chagra le saluda con el estado de su finca y la temporada de lluvias. Se le pregunta por texto, por voz o mandándole la foto de una planta enferma.</span></figcaption>
       </figure>
       <figure class="fono" data-i="2">
         <div class="marco"><img src="assets/app/ficha-tomate.webp" alt="Captura de la app: Una ficha por especie" width="560" height="1245" loading="lazy" decoding="async"></div>
@@ -361,7 +361,7 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
         <h3 data-t="edu-tit">De la finca a la célula</h3>
         <p data-t="edu-txt">Piezas que bajan de lo que usted ve en la finca hasta lo que pasa dentro de la célula, y cursos para el trabajo de cada día. Todo en una sola toma y con ciencia citada.</p>
         <div class="hermanas">
-          <a class="hermana" href="https://edu.chagra.bio/cafe/"><b data-t="edu-cafe">Café</b><span data-t="edu-cafe-d">de la mata a su ADN</span></a>
+          <a class="hermana" href="https://edu.chagra.bio/cafe/"><b data-t="edu-cafe">Café</b><span data-t="edu-cafe-d">de la planta a su ADN</span></a>
           <a class="hermana" href="https://edu.chagra.bio/milpa/"><b data-t="edu-milpa">Milpa</b><span data-t="edu-milpa-d">el fríjol y sus dos socios</span></a>
           <a class="hermana" href="https://edu.chagra.bio/cursos/aprende-a-usar-chagra/"><b data-t="edu-c1">Un día en la finca</b><span data-t="edu-c1-d">curso para usar la app</span></a>
           <a class="hermana" href="https://edu.chagra.bio/cursos/transicion-15-15-15/"><b data-t="edu-c2">Del bulto a la raíz</b><span data-t="edu-c2-d">del 15-15-15 a la agroecología</span></a>
@@ -412,7 +412,7 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
     <h2 id="t-hace" data-t="hace-tit">Lo que Chagra ya hace</h2>
     <p class="entrada" data-t="hace-ent">Una app web que se instala en el celular y sigue funcionando sin señal. Cuando vuelve la conexión, sincroniza con el servidor propio de Chagra.</p>
     <div class="hace">
-      <div><span class="marca-h"></span><h3 data-t="h1-t">Preguntar</h3><p data-t="h1-p">Por texto, por voz o con una foto de la mata o de la plaga. Antes de responder consulta el catálogo y muestra la fuente.</p></div>
+      <div><span class="marca-h"></span><h3 data-t="h1-t">Preguntar</h3><p data-t="h1-p">Por texto, por voz o con una foto de la planta o de la plaga. Antes de responder consulta el catálogo y muestra la fuente.</p></div>
       <div><span class="marca-h"></span><h3 data-t="h2-t">Llevar la finca</h3><p data-t="h2-p">Plantas, animales, zonas, tareas y bitácora, también por voz. Exporta un informe ordenado, útil para la certificación orgánica.</p></div>
       <div><span class="marca-h"></span><h3 data-t="h3-t">Conocer las especies</h3><p data-t="h3-p">Una ficha por especie con piso térmico, asociaciones, plagas y biopreparados, y un calendario de siembra, nutrición y cosecha.</p></div>
       <div><span class="marca-h"></span><h3 data-t="h4-t">Leer el clima</h3><p data-t="h4-p">Alertas de heladas, sequías y fenómeno de El Niño según el piso térmico de su finca, con datos públicos del IDEAM.</p></div>
@@ -694,7 +694,7 @@ function medir() {
 }
 function lienzoFuera(w, h) { const c = document.createElement('canvas'); c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); const x = c.getContext('2d'); x.scale(DPR, DPR); return [c, x]; }
 function cresta(x, s, amp, base) { const u = x * 1440 / Math.max(W, 1100); return base - amp * (0.55 + 0.28 * Math.sin(u * 0.0042 + s) + 0.13 * Math.sin(u * 0.0113 + s * 2.1) + 0.04 * Math.sin(u * 0.037 + s * 3.3)); }
-// La mata de la pregunta y el centro de la chagra.
+// La planta de la pregunta y el centro de la chagra.
 function xTomate() { return W < 640 ? W * 0.30 : W * 0.40; }
 function xChagra() { return W < 640 ? W * 0.54 : W * 0.58; }
 
@@ -785,7 +785,7 @@ function pintarChagra(x, noche) {
   x.fillStyle = os('#4f8a36');
   for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse(cx - 110 * k + i * 55 * k, y0 - 6 * k, 26 * k, 15 * k, (i - 2) * 0.12, 0, 7); x.fill(); }
   x.fillStyle = os('#e39b3b'); x.beginPath(); x.ellipse(cx - 20 * k, y0 - 4 * k, 14 * k, 10 * k, 0, 0, 7); x.fill();
-  // Tomate con tutor: la mata de la pregunta.
+  // Tomate con tutor: la planta de la pregunta.
   x.strokeStyle = os('#9b7b55'); x.lineWidth = 3 * k; x.beginPath(); x.moveTo(tx + 10 * k, y0 + 2 * k); x.lineTo(tx + 10 * k, y0 - 132 * k); x.stroke();
   x.strokeStyle = os('#4f7d31'); x.lineWidth = 3.2 * k; x.beginPath(); x.moveTo(tx, y0); x.quadraticCurveTo(tx + 6 * k, y0 - 60 * k, tx + 2 * k, y0 - 120 * k); x.stroke();
   for (let i = 0; i < 16; i++) {
