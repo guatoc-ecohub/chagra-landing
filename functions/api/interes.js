@@ -1,4 +1,4 @@
-const VERSION = '2026-12-27.1';
+const VERSION = '2026-12-28.1';
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function json(status, body) {
@@ -50,6 +50,7 @@ export async function onRequestPost({ request, env }) {
   if (typeof data.whatsapp !== 'string' || !/^\+573\d{9}$/.test(data.whatsapp)) return json(400, { ok: false, campo: 'whatsapp' });
   if (data.autoriza !== true) return json(400, { ok: false, campo: 'autoriza' });
   if (data.version_texto !== VERSION) return json(400, { ok: false, campo: 'version_texto' });
+  if (data.website === '') delete data.website;
 
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return json(503, { ok: false });
