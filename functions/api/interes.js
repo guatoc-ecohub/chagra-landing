@@ -41,13 +41,13 @@ export async function onRequestPost({ request, env }) {
   // Campo trampa: se responde como recibido sin reenviar ni guardar el contenido.
   if (typeof data.website === 'string' && data.website.length > 0) return json(201, { ok: true });
 
-  const expected = ['id', 'nombre', 'municipio', 'cultivos', 'whatsapp', 'autoriza', 'version_texto'];
+  const expected = ['id', 'nombre', 'municipio', 'cultivos', 'whatsapp', 'autoriza', 'version_texto', 'website'];
   if (Object.keys(data).some((key) => !expected.includes(key))) return json(400, { ok: false, campo: 'cuerpo' });
   if (typeof data.id !== 'string' || !UUID_V4.test(data.id)) return json(400, { ok: false, campo: 'id' });
   for (const [key, max] of [['nombre', 80], ['municipio', 80], ['cultivos', 200]]) {
     if (!validString(data[key], max)) return json(400, { ok: false, campo: key });
   }
-  if (typeof data.whatsapp !== 'string' || !/^\+57 3\d{9}$/.test(data.whatsapp)) return json(400, { ok: false, campo: 'whatsapp' });
+  if (typeof data.whatsapp !== 'string' || !/^\+573\d{9}$/.test(data.whatsapp)) return json(400, { ok: false, campo: 'whatsapp' });
   if (data.autoriza !== true) return json(400, { ok: false, campo: 'autoriza' });
   if (data.version_texto !== VERSION) return json(400, { ok: false, campo: 'version_texto' });
 
