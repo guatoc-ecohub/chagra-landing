@@ -83,11 +83,11 @@ button{font:inherit;color:inherit}
 #frase .barra{height:3px;border-radius:2px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
 #frase .barra i{display:block;height:100%;width:0;background:var(--acento)}
 
-#controles{position:absolute;right:var(--gut);bottom:max(var(--gut),4vh);z-index:4;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 2*var(--gut))}
+#controles{position:absolute;right:var(--gut);bottom:max(var(--gut),4vh);z-index:4;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 2*var(--gut))}
 #controles .entrada-app{display:grid;justify-items:center;align-content:start}
-#controles .acceso{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:var(--tinta-2);font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;text-decoration:underline;text-decoration-color:rgba(243,241,232,.35);text-underline-offset:3px;white-space:nowrap}
+#controles .acceso{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-height:44px;padding:0 10px;color:var(--tinta-2);font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;text-decoration:underline;text-decoration-color:rgba(243,241,232,.35);text-underline-offset:3px;white-space:nowrap}
 #controles .acceso:hover{color:var(--tinta);text-decoration-color:currentColor}
-.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--vidrio-borde);background:var(--vidrio);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;cursor:pointer;min-height:44px;white-space:nowrap;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .12s ease}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-height:44px;border:1px solid var(--vidrio-borde);background:var(--vidrio);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .12s ease}
 .btn:hover{background:rgba(30,30,24,.66);border-color:rgba(255,255,255,.32)}
 .btn:active{transform:scale(.97)}
 .btn.prim{background:rgba(167,201,87,.94);color:var(--acento-osc);border-color:transparent;font-weight:600}
@@ -225,10 +225,10 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
   #medidor .nota{display:none}
   #titulo{top:calc(var(--gut) + 118px)}
   #titulo h1{font-size:3.3rem}
-  #frase{left:var(--gut);right:var(--gut);width:auto;bottom:calc(var(--gut) + 56px);padding:11px 13px 9px}
+  #frase{left:var(--gut);right:var(--gut);width:auto;bottom:calc(var(--gut) + 100px);padding:11px 13px 9px}
   #frase h2{font-size:1.12rem}
   #frase p{font-size:.93rem}
-  #controles{left:var(--gut);right:var(--gut);bottom:var(--gut);display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  #controles{left:var(--gut);right:var(--gut);bottom:var(--gut);display:grid;align-items:start;grid-template-columns:minmax(0,1fr) auto auto}
   #controles .opc{display:none}
   #controles .btn{min-width:0}
   .btn{padding:10px 12px;font-size:.72rem}
