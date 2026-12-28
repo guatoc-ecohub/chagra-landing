@@ -4,7 +4,7 @@ import { onRequestPost } from '../functions/api/interes.js';
 
 const env = { INTERES_URL: 'https://service.invalid/solicitudes', INTERES_SECRETO: 'test-secret', CF_ACCESS_CLIENT_ID: 'test-id', CF_ACCESS_CLIENT_SECRET: 'test-secret' };
 const valid = { id: '123e4567-e89b-42d3-a456-426614174000', nombre: 'Persona de prueba', municipio: 'Municipio de prueba', cultivos: 'Maíz', whatsapp: '+57 3000000000', autoriza: true, version_texto: '2026-12-27.1' };
-const request = (body = valid) => new Request('https://site.invalid/api/interes', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' }, body: JSON.stringify(body) });
+const request = (body = valid) => new Request('https://site.invalid/api/interes', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'ip-de-prueba' }, body: JSON.stringify(body) });
 const call = (body, overrides = {}) => onRequestPost({ request: request(body), env: { ...env, ...overrides } });
 const read = async (response) => ({ status: response.status, body: await response.json() });
 
