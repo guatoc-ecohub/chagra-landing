@@ -83,8 +83,11 @@ button{font:inherit;color:inherit}
 #frase .barra{height:3px;border-radius:2px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
 #frase .barra i{display:block;height:100%;width:0;background:var(--acento)}
 
-#controles{position:absolute;right:var(--gut);bottom:max(var(--gut),4vh);z-index:4;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 2*var(--gut))}
-.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--vidrio-borde);background:var(--vidrio);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;cursor:pointer;min-height:44px;white-space:nowrap;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .12s ease}
+#controles{position:absolute;right:var(--gut);bottom:max(var(--gut),4vh);z-index:4;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 2*var(--gut))}
+#controles .entrada-app{display:grid;justify-items:center;align-content:start}
+#controles .acceso{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-height:44px;padding:0 10px;color:var(--tinta-2);font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;text-decoration:underline;text-decoration-color:rgba(243,241,232,.35);text-underline-offset:3px;white-space:nowrap}
+#controles .acceso:hover{color:var(--tinta);text-decoration-color:currentColor}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-height:44px;border:1px solid var(--vidrio-borde);background:var(--vidrio);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .12s ease}
 .btn:hover{background:rgba(30,30,24,.66);border-color:rgba(255,255,255,.32)}
 .btn:active{transform:scale(.97)}
 .btn.prim{background:rgba(167,201,87,.94);color:var(--acento-osc);border-color:transparent;font-weight:600}
@@ -222,10 +225,12 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
   #medidor .nota{display:none}
   #titulo{top:calc(var(--gut) + 118px)}
   #titulo h1{font-size:3.3rem}
-  #frase{left:var(--gut);right:var(--gut);width:auto;bottom:calc(var(--gut) + 56px);padding:11px 13px 9px}
+  #frase{left:var(--gut);right:var(--gut);width:auto;bottom:calc(var(--gut) + 100px);padding:11px 13px 9px}
   #frase h2{font-size:1.12rem}
   #frase p{font-size:.93rem}
-  #controles{left:var(--gut);right:var(--gut);bottom:var(--gut);display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  #controles{left:var(--gut);right:var(--gut);bottom:var(--gut);display:grid;align-items:start;grid-template-columns:minmax(0,1fr) auto auto}
+  #controles .entrada-app{width:100%;justify-items:stretch}
+  #controles .entrada-app>.btn{width:100%}
   #controles .opc{display:none}
   #controles .btn{min-width:0}
   .btn{padding:10px 12px;font-size:.72rem}
@@ -243,7 +248,7 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
   #titulo .pista{display:none}
 }
 @media (min-width:641px) and (max-width:900px){
-  #frase{bottom:calc(var(--gut) + 56px)}
+  #frase{bottom:calc(var(--gut) + 100px)}
   #controles{bottom:var(--gut)}
 }
 @media (max-width:370px){ .btn{padding:10px 9px;font-size:.68rem} #controles .opc{display:none} }
@@ -285,7 +290,10 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
     </section>
 
     <div id="controles">
-      <a class="btn prim" href="https://chagra.app" data-t="btn-app">Entrar a la app</a>
+      <div class="entrada-app">
+        <a class="btn prim" href="/aprender/" data-t="btn-app">Aprender con Chagra</a>
+        <a class="acceso" href="https://chagra.app" data-t="btn-login">Ya tengo cuenta</a>
+      </div>
       <a class="btn opc" href="#app" data-t="btn-cursos">Ver la app</a>
       <button class="btn" id="bBajar" type="button" data-t="btn-bajar">Bajar ↓</button>
       <button class="btn" id="bLang" type="button" aria-label="Change language to English">EN</button>
@@ -501,7 +509,7 @@ footer .seccion{padding-top:48px;padding-bottom:40px}
       <div>
         <h4 data-t="pie-h2">Ir a</h4>
         <ul>
-          <li><a href="https://chagra.app" data-t="pie-app">La app</a></li>
+          <li><a href="https://chagra.app" data-t="pie-app">Ya tengo cuenta</a></li>
           <li><a href="https://edu.chagra.bio">edu.chagra.bio</a></li>
           <li><a href="/aprender/" data-t="pie-apr">Aprender</a></li>
           <li><a href="https://github.com/guatoc-ecohub/chagra-app" data-t="pie-gh">Código en GitHub</a></li>
@@ -580,7 +588,7 @@ const EN = {
   'pista': 'Scroll down · or press “Down”',
   'med-tit': 'Chagra graph · measured', 'med-esp': 'Species', 'med-rel': 'Relations', 'med-doi': 'Control with paper',
   'med-nota': 'Measured on 23 Sep 2026. Colombian layer of the graph. The sky is computed for Choachí time: approximate.',
-  'btn-app': 'Open the app', 'btn-cursos': 'See the app', 'btn-bajar': 'Down ↓',
+  'btn-app': 'Learn with Chagra', 'btn-login': 'I already have an account', 'btn-cursos': 'See the app', 'btn-bajar': 'Down ↓',
   'apr-ante': 'Learn · free', 'apr-tit': 'Three doors to start',
   'apr-ent': 'Chagra teaches what it knows under the same rule it answers with: every claim carries its source, and what is illustrative is labelled illustrative.',
   'edu-tit': 'From the farm to the cell',
@@ -632,7 +640,7 @@ const EN = {
   'pil-btn': 'How to join as a partner', 'pie-ali': 'Partners: how to join',
   'pie-1': 'Colombian agroecology agent. An initiative of Guatoc Lab, made in Choachí with solar power. AGPL-3.0 · 2026.',
   'pie-2': 'Reference information based on academic literature and public regulations (ICA, AGROSAVIA, MADS). No formal institutional agreements.',
-  'pie-h2': 'Go to', 'pie-app': 'The app', 'pie-apr': 'Learn', 'pie-gh': 'Code on GitHub', 'pie-legal': 'Terms and privacy', 'pie-h3': 'Contact',
+  'pie-h2': 'Go to', 'pie-app': 'I already have an account', 'pie-apr': 'Learn', 'pie-gh': 'Code on GitHub', 'pie-legal': 'Terms and privacy', 'pie-h3': 'Contact',
   'sab-t': 'Ethnobotanical knowledge cited from the scientific literature:',
   'sab-p': 'The references come from Colombian academic literature (Bernal et al. 2015; García-Barriga; Pérez-Arbeláez 1947; TRAMIL; Vademécum MinSalud 2008). They are not agreements on the use of traditional knowledge with the communities: that work is pending, under Law 21 of 1991 (ILO Convention 169) and Decree 1320 of 1998.',
   'sab-chagra': 'The word “chagra” comes from Amazonian and Andean Indigenous peoples: an agroforestry system where plants of different strata grow together. Its use here seeks to honour that legacy responsibly.'
