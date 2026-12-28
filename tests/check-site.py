@@ -71,6 +71,11 @@ def main():
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
     args = ap.parse_args()
     base = args.url.rstrip('/')
+    pending = '[TELÉFONO PENDIENTE]'
+    legal_text = (args.root / 'probar' / 'index.html').read_text() if (args.root / 'probar' / 'index.html').exists() else ''
+    if pending in legal_text:
+        print('FAIL: falta el teléfono público del responsable: ' + pending)
+        sys.exit(1)
     opener = build_opener(NoRedirect)
     opener.addheaders = [("User-Agent", "curl/8.14.1")]
     cache = {}
