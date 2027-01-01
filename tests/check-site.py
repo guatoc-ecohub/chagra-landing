@@ -71,6 +71,12 @@ def main():
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
     args = ap.parse_args()
     base = args.url.rstrip('/')
+    pending = ['[DIRECCIÓN PENDIENTE]', '[FECHA PENDIENTE]', '[TELÉFONO PENDIENTE]']
+    legal_text = '\n'.join((args.root / part).read_text() if (args.root / part).exists() else ''
+                            for part in ('probar/index.html', 'legal/index.html'))
+    if any(value in legal_text for value in pending):
+        print('FAIL: quedan textos legales pendientes: ' + ', '.join(pending))
+        sys.exit(1)
     opener = build_opener(NoRedirect)
     opener.addheaders = [("User-Agent", "curl/8.14.1")]
     cache = {}
